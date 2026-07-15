@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JT Studios | Premium Wraps, Graphics & Events</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0a0a0a',       /* Deep black background */
+                            blackAlt: '#141414',    /* Slightly lighter black for sections */
+                            navy: '#0b1d3a',        /* Deep Navy Blue */
+                            navyLight: '#1a3a6c',   /* Brighter Navy for hovers */
+                            silver: '#b3b7bb',      /* Silvered Gray */
+                            silverLight: '#e2e5e8', /* Light Silver for headings */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        heading: ['Oswald', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to right bottom, rgba(10, 10, 10, 0.9), rgba(11, 29, 58, 0.8)), url('https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=2070&auto=format&fit=crop')",
+                        'contact-pattern': "linear-gradient(to right, rgba(10, 10, 10, 0.95), rgba(11, 29, 58, 0.9)), url('https://images.unsplash.com/photo-1611016186353-9af2430ea6e2?q=80&w=2071&auto=format&fit=crop')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base styles */
+        body {
+            background-color: #0a0a0a;
+            color: #b3b7bb;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0b1d3a; 
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1a3a6c; 
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Dynamic Navbar styling */
+        #navbar {
+            transition: background-color 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+        }
+        #navbar.scrolled {
+            background-color: rgba(10, 10, 10, 0.95);
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid rgba(179, 183, 187, 0.1);
+        }
+
+        /* Image hover effects */
+        .img-hover-zoom {
+            overflow: hidden;
+        }
+        .img-hover-zoom img {
+            transition: transform 0.7s ease;
+        }
+        .img-hover-zoom:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="antialiased font-sans selection:bg-brand-navyLight selection:text-white">
+
+    <nav id="navbar" class="fixed w-full z-50 py-6 top-0 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-brand-silverLight rounded-sm flex items-center justify-center font-heading font-bold text-brand-navy text-2xl">
+                        JT
+                    </div>
+                    <span class="font-heading font-bold text-2xl text-brand-silverLight tracking-wider uppercase">
+                        JT<span class="text-brand-navyLight">Studios</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-brand-silver hover:text-brand-silverLight font-semibold text-sm uppercase tracking-wide transition-colors">Home</a>
+                    <a href="#about" class="text-brand-silver hover:text-brand-silverLight font-semibold text-sm uppercase tracking-wide transition-colors">About</a>
+                    <a href="#services" class="text-brand-silver hover:text-brand-silverLight font-semibold text-sm uppercase tracking-wide transition-colors">Services</a>
+                    <a href="#contact" class="text-brand-silver hover:text-brand-silverLight font-semibold text-sm uppercase tracking-wide transition-colors">Contact</a>
+                    <a href="tel:8624596152" class="bg-brand-navy hover:bg-brand-navyLight text-brand-silverLight px-6 py-2 rounded-full font-semibold transition-all duration-300 shadow-[0_0_15px_rgba(11,29,58,0.5)] hover:shadow-[0_0_25px_rgba(26,58,108,0.8)] flex items-center gap-2">
+                        <i class="fas fa-phone-alt text-sm transform scale-x-[-1]"></i>
+                        <span>(862) 459-6152</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-silverLight hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-black border-t border-gray-800 absolute w-full left-0 top-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home" class="block px-3 py-3 text-brand-silver hover:text-white hover:bg-brand-navy rounded-md font-medium uppercase tracking-wide text-sm mobile-link">Home</a>
+                <a href="#about" class="block px-3 py-3 text-brand-silver hover:text-white hover:bg-brand-navy rounded-md font-medium uppercase tracking-wide text-sm mobile-link">About</a>
+                <a href="#services" class="block px-3 py-3 text-brand-silver hover:text-white hover:bg-brand-navy rounded-md font-medium uppercase tracking-wide text-sm mobile-link">Services</a>
+                <a href="#contact" class="block px-3 py-3 text-brand-silver hover:text-white hover:bg-brand-navy rounded-md font-medium uppercase tracking-wide text-sm mobile-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="relative h-screen flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-no-repeat bg-fixed">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-brand-black opacity-90"></div>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto mt-20">
+            <h2 class="text-brand-silver text-sm md:text-lg font-bold tracking-[0.3em] uppercase mb-4 reveal">Premium Visual Transformations</h2>
+            <h1 class="font-heading text-5xl md:text-7xl lg:text-8xl font-bold text-brand-silverLight uppercase leading-tight mb-6 drop-shadow-2xl reveal delay-100">
+                Transform Your <span class="text-brand-navyLight">Vision</span>
+            </h1>
+            <p class="text-lg md:text-xl text-brand-silver mb-10 max-w-2xl mx-auto reveal delay-200">
+                Wraps • Printing • Custom Graphics • Event Installations.<br> 
+                We turn vehicles, spaces, and events into stunning visual masterpieces.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center reveal delay-300">
+                <a href="#contact" class="bg-brand-navy hover:bg-brand-navyLight text-brand-silverLight px-8 py-4 rounded-full font-bold uppercase tracking-wide transition-all duration-300 shadow-[0_0_20px_rgba(11,29,58,0.6)] transform hover:-translate-y-1">
+                    Request a Quote
+                </a>
+                <a href="tel:8624596152" class="bg-transparent border-2 border-brand-silver hover:bg-brand-silver hover:text-brand-black text-brand-silverLight px-8 py-4 rounded-full font-bold uppercase tracking-wide transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                    <i class="fas fa-phone-alt transform scale-x-[-1]"></i>
+                    (862) 459-6152
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-brand-silverLight hover:text-white opacity-50 hover:opacity-100 transition-opacity">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-brand-blackAlt relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Image Side -->
+                <div class="relative reveal-left">
+                    <div class="absolute inset-0 bg-brand-navy transform translate-x-4 translate-y-4 rounded-lg -z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1611016186353-9af2430ea6e2?q=80&w=2071&auto=format&fit=crop" alt="Car Wrap Installation" class="w-full h-auto object-cover rounded-lg shadow-2xl relative z-10 border border-gray-800">
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -left-6 bg-brand-black border border-brand-navy p-6 rounded-lg shadow-xl z-20 hidden md:block">
+                        <div class="flex items-center space-x-4">
+                            <i class="fas fa-award text-4xl text-brand-navyLight"></i>
+                            <div>
+                                <h4 class="font-heading text-2xl font-bold text-brand-silverLight">100%</h4>
+                                <p class="text-sm text-brand-silver font-semibold uppercase tracking-wider">Flawless Finish</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Side -->
+                <div class="reveal-right">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-12 h-1 bg-brand-navyLight"></div>
+                        <h3 class="text-brand-silver font-bold tracking-widest uppercase text-sm">About Our Shop</h3>
+                    </div>
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold text-brand-silverLight uppercase mb-6 leading-tight">
+                        The Experts in <span class="text-brand-navyLight">Visual Transformation</span>
+                    </h2>
+                    <p class="text-brand-silver mb-6 text-lg leading-relaxed">
+                        We are the epitome of excellence in custom graphics, offering unparalleled expertise across vehicle wrapping, large-scale printing, and breathtaking event installations. 
+                    </p>
+                    <p class="text-brand-silver mb-8 leading-relaxed">
+                        Whether you're looking for a sleek matte finish for your exotic car, comprehensive fleet graphics, custom storefront decals, or a full visual setup for your next major event, our skilled technicians and designers bring your vision to reality with precision and premium materials.
+                    </p>
+                    
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-2 gap-6 mt-8 border-t border-gray-800 pt-8">
+                        <div>
+                            <h4 class="font-heading text-4xl font-bold text-brand-silverLight mb-2">500+</h4>
+                            <p class="text-sm text-brand-silver uppercase tracking-wider font-semibold">Vinyl Colors</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 pt-8 border-t border-gray-800">
+                        <div class="bg-brand-black border border-gray-800 p-6 rounded-lg text-center hover:border-brand-navy transition-colors duration-300">
+                            <h4 class="font-heading text-4xl font-bold text-brand-silverLight mb-2">500+</h4>
+                            <p class="text-sm text-brand-silver uppercase tracking-wider font-semibold">Vinyl Colors</p>
+                        </div>
+                        <div class="bg-brand-black border border-gray-800 p-6 rounded-lg text-center hover:border-brand-navy transition-colors duration-300">
+                            <h4 class="font-heading text-4xl font-bold text-brand-silverLight mb-2">100%</h4>
+                            <p class="text-sm text-brand-silver uppercase tracking-wider font-semibold">Flawless Finish</p>
+                        </div>
+                        <div class="bg-brand-black border border-gray-800 p-6 rounded-lg text-center hover:border-brand-navy transition-colors duration-300">
+                            <h4 class="font-heading text-4xl font-bold text-brand-silverLight mb-2">5-Star</h4>
+                            <p class="text-sm text-brand-silver uppercase tracking-wider font-semibold">Client Satisfaction</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-brand-black relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h3 class="text-brand-navyLight font-bold tracking-widest uppercase text-sm mb-2">WHAT WE DO</h3>
+                <h2 class="font-heading text-4xl md:text-5xl font-bold text-brand-silverLight mb-6">
+                    Our <span class="text-brand-navyLight">Services</span>
+                </h2>
+                <p class="text-brand-silver text-sm md:text-base">
+                    From full vehicle wraps to custom lettering, window tint, PPF, and beyond — we've got you covered.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1: Vinyl Wraps -->
+                <div class="group bg-[#111111] border border-gray-800 rounded-xl overflow-hidden hover:border-brand-navy transition-all duration-500 reveal delay-100 flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000&auto=format&fit=crop" alt="Vinyl Wraps" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#111111] to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-8 h-8 rounded border border-gray-700 flex items-center justify-center text-brand-navyLight">
+                                <i class="fas fa-layer-group text-sm"></i>
+                            </div>
+                            <h4 class="font-bold text-white text-lg">Vinyl Wraps</h4>
+                        </div>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Full and partial color change wraps in every color imaginable. From sleek matte finishes to glossy metallic looks, our skilled technicians deliver flawless installations that turn heads on the road.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service 2: Window Tint -->
+                <div class="group bg-[#111111] border border-gray-800 rounded-xl overflow-hidden hover:border-brand-navy transition-all duration-500 reveal delay-200 flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1605810731210-908003a71b12?q=80&w=1000&auto=format&fit=crop" alt="Window Tint" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#111111] to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-8 h-8 rounded border border-gray-700 flex items-center justify-center text-brand-navyLight">
+                                <i class="fas fa-sun text-sm"></i>
+                            </div>
+                            <h4 class="font-bold text-white text-lg">Window Tint</h4>
+                        </div>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Premium window tinting for style, privacy, and UV protection. We use top-quality films that provide a flawless finish while keeping your interior cool and protected year-round.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service 3: PPF -->
+                <div class="group bg-[#111111] border border-gray-800 rounded-xl overflow-hidden hover:border-brand-navy transition-all duration-500 reveal delay-300 flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1611016186353-9af2430ea6e2?q=80&w=1000&auto=format&fit=crop" alt="PPF" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#111111] to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-8 h-8 rounded border border-gray-700 flex items-center justify-center text-brand-navyLight">
+                                <i class="fas fa-shield-alt text-sm"></i>
+                            </div>
+                            <h4 class="font-bold text-white text-lg">PPF</h4>
+                        </div>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Paint Protection Film to shield your vehicle's paint from rock chips, scratches, and road debris. Crystal-clear, self-healing film that keeps your finish looking factory-fresh.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service 4: Custom Decals & Vinyl -->
+                <div class="group bg-[#111111] border border-gray-800 rounded-xl overflow-hidden hover:border-brand-navy transition-all duration-500 reveal delay-100 flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1580274455191-1c62238fa333?q=80&w=1000&auto=format&fit=crop" alt="Custom Decals" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#111111] to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-8 h-8 rounded border border-gray-700 flex items-center justify-center text-brand-navyLight">
+                                <i class="fas fa-sticky-note text-sm"></i>
+                            </div>
+                            <h4 class="font-bold text-white text-lg">Custom Decals & Vinyl</h4>
+                        </div>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Custom vinyl decals, windshield banners, and graphics for any vehicle. From racing stripes to full custom designs, we bring your vision to life with precision-cut materials.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service 5: Truck Lettering -->
+                <div class="group bg-[#111111] border border-gray-800 rounded-xl overflow-hidden hover:border-brand-navy transition-all duration-500 reveal delay-200 flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?q=80&w=1000&auto=format&fit=crop" alt="Truck Lettering" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#111111] to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-8 h-8 rounded border border-gray-700 flex items-center justify-center text-brand-navyLight">
+                                <i class="fas fa-truck text-sm"></i>
+                            </div>
+                            <h4 class="font-bold text-white text-lg">Truck Lettering</h4>
+                        </div>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Professional truck and commercial vehicle lettering including DOT numbers, company branding, and fleet graphics. Durable materials built to withstand the elements.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service 6: Custom Designs -->
+                <div class="group bg-[#111111] border border-gray-800 rounded-xl overflow-hidden hover:border-brand-navy transition-all duration-500 reveal delay-300 flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1626784215001-3844f2b1574c?q=80&w=1000&auto=format&fit=crop" alt="Custom Designs" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#111111] to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-8 h-8 rounded border border-gray-700 flex items-center justify-center text-brand-navyLight">
+                                <i class="fas fa-pencil-ruler text-sm"></i>
+                            </div>
+                            <h4 class="font-bold text-white text-lg">Custom Designs</h4>
+                        </div>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Custom graphics, logos, T-shirt printing, banners, and DTF transfers. From concept to completion, we bring your creative vision to life with professional design and print services.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="relative py-24 bg-contact-pattern bg-cover bg-center bg-fixed">
+        <div class="absolute inset-0 bg-brand-black/90"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Contact Info -->
+                <div class="reveal-left">
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold text-brand-silverLight uppercase mb-6 leading-tight">
+                        Ready To <span class="text-brand-navyLight">Transform</span> Your Project?
+                    </h2>
+                    <p class="text-brand-silver mb-10 text-lg">
+                        Fill out the form with your project details, and our team will get back to you with a free, no-obligation quote. 
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <a href="tel:8624596152" class="flex items-start space-x-4 group cursor-pointer hover:opacity-80 transition-opacity block">
+                            <div class="w-12 h-12 bg-gray-900 border border-gray-700 rounded-full flex items-center justify-center shrink-0 group-hover:border-brand-navyLight transition-colors">
+                                <i class="fas fa-phone-alt text-brand-navyLight text-xl transform scale-x-[-1]"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-brand-silverLight font-bold uppercase tracking-wide group-hover:text-white transition-colors">Call or Text Us</h5>
+                                <p class="text-brand-silver mt-1">(862) 459-6152</p>
+                            </div>
+                        </a>
+                        
+                        <a href="https://instagram.com/jtstudios292" target="_blank" rel="noopener noreferrer" class="flex items-start space-x-4 group cursor-pointer hover:opacity-80 transition-opacity block">
+                            <div class="w-12 h-12 bg-gray-900 border border-gray-700 rounded-full flex items-center justify-center shrink-0 group-hover:border-brand-navyLight transition-colors">
+                                <i class="fab fa-instagram text-brand-navyLight text-xl"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-brand-silverLight font-bold uppercase tracking-wide group-hover:text-white transition-colors">Instagram</h5>
+                                <p class="text-brand-silver mt-1">@jtstudios292</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="bg-gray-900/80 backdrop-blur-md border border-gray-800 p-8 rounded-xl shadow-2xl reveal-right">
+                    <h3 class="font-heading text-2xl font-bold text-brand-silverLight uppercase mb-6 border-b border-gray-700 pb-4">Get A Free Quote</h3>
+                    <form onsubmit="event.preventDefault(); showSuccessMessage();" class="space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-semibold text-brand-silver uppercase tracking-wider mb-2">First Name *</label>
+                                <input type="text" required class="w-full bg-brand-black border border-gray-700 rounded-md px-4 py-3 text-brand-silverLight focus:outline-none focus:border-brand-navyLight focus:ring-1 focus:ring-brand-navyLight transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-brand-silver uppercase tracking-wider mb-2">Last Name *</label>
+                                <input type="text" required class="w-full bg-brand-black border border-gray-700 rounded-md px-4 py-3 text-brand-silverLight focus:outline-none focus:border-brand-navyLight focus:ring-1 focus:ring-brand-navyLight transition-colors">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs font-semibold text-brand-silver uppercase tracking-wider mb-2">Phone Number *</label>
+                            <input type="tel" required class="w-full bg-brand-black border border-gray-700 rounded-md px-4 py-3 text-brand-silverLight focus:outline-none focus:border-brand-navyLight focus:ring-1 focus:ring-brand-navyLight transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-brand-silver uppercase tracking-wider mb-2">Service of Interest *</label>
+                            <select required class="w-full bg-brand-black border border-gray-700 rounded-md px-4 py-3 text-brand-silverLight focus:outline-none focus:border-brand-navyLight focus:ring-1 focus:ring-brand-navyLight transition-colors appearance-none">
+                                <option value="" disabled selected>Select an option...</option>
+                                <option value="vehicle_wrap">Full/Partial Vehicle Wrap</option>
+                                <option value="printing">Commercial Printing</option>
+                                <option value="graphics">Custom Graphics/Decals</option>
+                                <option value="events">Event Installation/Design</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-brand-silver uppercase tracking-wider mb-2">Project Details</label>
+                            <textarea rows="4" class="w-full bg-brand-black border border-gray-700 rounded-md px-4 py-3 text-brand-silverLight focus:outline-none focus:border-brand-navyLight focus:ring-1 focus:ring-brand-navyLight transition-colors resize-none" placeholder="Tell us about the vehicle, event, or printing needs..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-navy hover:bg-brand-navyLight text-brand-silverLight py-4 rounded-md font-bold uppercase tracking-widest transition-all duration-300 shadow-[0_0_15px_rgba(11,29,58,0.5)] transform hover:-translate-y-1 mt-2">
+                            Submit Request
+                        </button>
+                    </form>
+                    
+                    <!-- Success Message (Hidden initially) -->
+                    <div id="success-msg" class="hidden mt-4 p-4 bg-green-900/50 border border-green-500 rounded-md text-green-200 text-sm text-center">
+                        <i class="fas fa-check-circle mr-2"></i> Your request has been sent successfully! We will contact you shortly.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-black border-t border-gray-900 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                
+                <!-- Column 1: Brand & Description -->
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-brand-silverLight rounded-sm flex items-center justify-center font-heading font-bold text-brand-navy text-xl">
+                            JT
+                        </div>
+                        <span class="font-heading font-bold text-xl text-brand-silverLight tracking-wider uppercase">
+                            JT<span class="text-brand-navyLight">Studios</span>
+                        </span>
+                    </div>
+                    <p class="text-brand-silver text-sm leading-relaxed pr-4">
+                        Premium custom vinyl wraps, large format printing, custom graphics, and event installations. Transforming vehicles and spaces with style and precision.
+                    </p>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h4 class="text-brand-silverLight font-bold uppercase tracking-wide mb-6">Quick Links</h4>
+                    <ul class="space-y-4 text-brand-silver text-sm">
+                        <li><a href="#home" class="hover:text-brand-navyLight transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-brand-navyLight transition-colors">About</a></li>
+                        <li><a href="#services" class="hover:text-brand-navyLight transition-colors">Services</a></li>
+                        <li><a href="#contact" class="hover:text-brand-navyLight transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Services -->
+                <div>
+                    <h4 class="text-brand-silverLight font-bold uppercase tracking-wide mb-6">Services</h4>
+                    <ul class="space-y-4 text-brand-silver text-sm">
+                        <li><a href="#services" class="hover:text-brand-navyLight transition-colors">Vehicle Wraps</a></li>
+                        <li><a href="#services" class="hover:text-brand-navyLight transition-colors">Pro Printing</a></li>
+                        <li><a href="#services" class="hover:text-brand-navyLight transition-colors">Custom Graphics</a></li>
+                        <li><a href="#services" class="hover:text-brand-navyLight transition-colors">Event Installs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact -->
+                <div>
+                    <h4 class="text-brand-silverLight font-bold uppercase tracking-wide mb-6">Contact</h4>
+                    <ul class="space-y-4 text-brand-silver text-sm">
+                        <li>
+                            <a href="tel:8624596152" class="flex items-center hover:text-brand-navyLight transition-colors">
+                                <i class="fas fa-phone-alt transform scale-x-[-1] mr-3 text-brand-navyLight"></i>
+                                (862) 459-6152
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://instagram.com/jtstudios292" target="_blank" rel="noopener noreferrer" class="flex items-center hover:text-brand-navyLight transition-colors">
+                                <i class="fab fa-instagram mr-3 text-brand-navyLight text-lg"></i>
+                                @jtstudios292
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+            
+            <div class="border-t border-gray-900 pt-8 text-center text-sm text-brand-silver/60">
+                <p>&copy; <span id="year"></span> JT Studios. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        // Close mobile menu on link click
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.querySelector('i').classList.replace('fa-times', 'fa-bars');
+            });
+        });
+
+        // Form Submission Mock Function
+        function showSuccessMessage() {
+            const form = document.querySelector('form');
+            const msg = document.getElementById('success-msg');
+            form.reset();
+            msg.classList.remove('hidden');
+            setTimeout(() => {
+                msg.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Intersection Observer for Scroll Animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    } else {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, revealOptions);
+
+            // Select all elements with reveal classes
+            const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+            reveals.forEach(reveal => {
+                revealOnScroll.observe(reveal);
+            });
+        });
+    </script>
+</body>
+</html>
